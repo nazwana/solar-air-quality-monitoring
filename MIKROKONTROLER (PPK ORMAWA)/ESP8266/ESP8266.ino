@@ -3,8 +3,8 @@
 #include <WiFiClientSecure.h>
 #include <ArduinoJson.h>
 
-#define WIFI_SSID "GRATIS"
-#define WIFI_PASSWORD "Gakgratis"
+#define WIFI_SSID "PPKORMAWA2025"
+#define WIFI_PASSWORD "PPKOHDTINs2025"
 
 #define DEVICE_ID "device-2" // PPK Ormawa
 

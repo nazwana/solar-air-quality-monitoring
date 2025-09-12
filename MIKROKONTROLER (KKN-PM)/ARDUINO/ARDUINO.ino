@@ -70,17 +70,20 @@ void loop() {
     }
   }
 
-  int adcCO2 = analogRead(pinCO2);
-  int adcH2S = analogRead(pinH2S);
-  int adcNH3 = analogRead(pinNH3);
-  int adcCO  = analogRead(pinCO);
-  int adcNO2 = analogRead(pinNO2);
+  int adcCO2 = analogRead(pinCO2); // MQ-135
+  int adcH2S = analogRead(pinH2S); // MQ-136
+  int adcNH3 = analogRead(pinNH3); // MQ-137
+  int adcCO  = analogRead(pinCO);  // MICS-6814
+  int adcNO2 = analogRead(pinNO2); // MICS-6814
 
-  float ppmCO2 = mapFloat(adcCO2, 0, 1023, 0.0, 2000.0);
-  float ppmH2S = mapFloat(adcH2S, 0, 1023, 0.0, 80.0);
-  float ppmNH3 = mapFloat(adcNH3, 0, 1023, 0.0, 100.0);
-  float ppmCO  = mapFloat(adcCO,  0, 1023, 1000.0, 0.0);
-  float ppmNO2 = mapFloat(adcNO2, 0, 1023, 0.0, 5.0);
+  float ppmCO2_raw = mapFloat(adcCO2, 0, 1023, 0.0, 2000.0); 
+  float ppmH2S     = mapFloat(adcH2S, 0, 1023, 0.0, 80.0);
+  float ppmNH3     = mapFloat(adcNH3, 0, 1023, 0.0, 100.0);
+  float ppmCO_raw  = mapFloat(adcCO,  0, 1023, 1000.0, 0.0);
+  float ppmNO2     = mapFloat(adcNO2, 0, 1023, 0.0, 5.0);
+
+  float ppmCO2 = 17.0 * ppmCO2_raw - 5.0;
+  float ppmCO  = 0.9 * ppmCO_raw + 2.0;
 
   float suhu = dht.readTemperature();
   float rh   = dht.readHumidity();
@@ -97,7 +100,7 @@ void loop() {
   Serial.print("PM2.5: "); Serial.print(pm2_5); Serial.println(" µg/m3");
   Serial.print("PM10 : "); Serial.print(pm10);  Serial.println(" µg/m3");
   Serial.println("------------------------");
-
+   
   if (millis() - lastSwitch >= interval) {
     lcd.clear();
 
@@ -107,7 +110,7 @@ void loop() {
       lcd.setCursor(0, 2); lcd.print("CO  : "); lcd.print((int)ppmCO);  lcd.print(" ppm");
       lcd.setCursor(0, 3); lcd.print("H2S : "); lcd.print((int)ppmH2S); lcd.print(" ppm");
       slide = 1;
-
+    
     } else if (slide == 1) {
       printCenter(0, "GAS SENSOR");
       lcd.setCursor(0, 1); lcd.print("NH3 : "); lcd.print((int)ppmNH3); lcd.print(" ppm");
