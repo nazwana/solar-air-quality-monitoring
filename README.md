@@ -30,8 +30,7 @@ This project is part of the **KKN-PM & PPK ORMAWA ITS 2025** initiative, aiming 
 ## 🧰 Technologies Used
 
 ### 🔌 Hardware
-- Arduino Uno / Mega (Sensor Node)
-- ESP8266 (NodeMCU/WeMos) (IoT Node)
+- Arduino Uno + ESP8266 (Sensor and IoT Node)
 - PMS7003 or ZH03B (Particulate Sensor)
 - MQ-Series Sensors (e.g. MQ-135, MQ-136)
 - DHT22 (Temperature & Humidity)
